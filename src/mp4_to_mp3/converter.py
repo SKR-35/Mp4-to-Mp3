@@ -121,14 +121,17 @@ def convert_file(
         else:
             command[1:1] = ["-progress", "pipe:1", "-nostats"]
             # Keep stderr off the pipe so verbose errors cannot deadlock the encoder.
-            with TemporaryFile(mode="w+b") as errors, subprocess.Popen(
-                command,
-                stdout=subprocess.PIPE,
-                stderr=errors,
-                text=True,
-                encoding="utf-8",
-                errors="replace",
-            ) as process:
+            with (
+                TemporaryFile(mode="w+b") as errors,
+                subprocess.Popen(
+                    command,
+                    stdout=subprocess.PIPE,
+                    stderr=errors,
+                    text=True,
+                    encoding="utf-8",
+                    errors="replace",
+                ) as process,
+            ):
                 try:
                     assert process.stdout is not None
                     for line in process.stdout:
