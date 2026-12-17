@@ -14,3 +14,9 @@ Preserve source files and prevent overwriting existing output files. Encode into
 
 ## DEC-005 — CLI defaults
 Use argparse with non-recursive, sequential batch processing. Default output is beside the source. Continue after per-file failures and return a nonzero exit status if any conversion fails. Use standard MPEG-1 Layer III bitrates and a 44.1 kHz output sample rate to support the selected bitrate range.
+
+## DEC-006 — Duration-weighted progress
+Probe the first audio stream before encoding and consume FFmpeg out_time_us updates.
+Rich estimates remaining time from observed progress. Overall progress measures resolved
+work, including failed jobs; probe failures are reported separately and excluded from
+its duration denominator. Files without a measurable audio duration fail explicitly.
