@@ -1,0 +1,36 @@
+[project]
+name = "mp4-to-mp3"
+version = "1.0.0"
+description = "A lightweight CLI tool for converting MP4 files to MP3 audio."
+readme = "README.md"
+authors = [
+    { name = "SKR-35" }
+]
+requires-python = ">=3.13"
+dependencies = [
+    "rich>=15.0.0",
+]
+
+[project.scripts]
+mp4-to-mp3 = "mp4_to_mp3:main"
+
+[build-system]
+requires = ["uv_build>=0.13.6,<0.14.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+    "ruff>=0.17.8",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py313"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
