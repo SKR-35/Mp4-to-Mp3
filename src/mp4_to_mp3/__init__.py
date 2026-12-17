@@ -1,2 +1,1 @@
-def main() -> None:
-    print("Hello from mp4-to-mp3!")
+from mp4_to_mp3.cli import main as main

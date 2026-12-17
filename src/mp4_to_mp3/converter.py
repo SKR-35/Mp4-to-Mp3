@@ -1,6 +1,7 @@
 import shutil
 import subprocess
 from pathlib import Path
+from tempfile import TemporaryDirectory
 
 
 class ConversionError(RuntimeError):
@@ -11,6 +12,24 @@ def check_dependencies() -> None:
     for executable in ("ffmpeg", "ffprobe"):
         if shutil.which(executable) is None:
             raise ConversionError(f"{executable} was not found in PATH.")
+
+
+BITRATES = (
+    "32k",
+    "40k",
+    "48k",
+    "56k",
+    "64k",
+    "80k",
+    "96k",
+    "112k",
+    "128k",
+    "160k",
+    "192k",
+    "224k",
+    "256k",
+    "320k",
+)
 
 
 def convert_file(source: Path, destination: Path, bitrate: str = "192k") -> Path:
@@ -25,6 +44,8 @@ def convert_file(source: Path, destination: Path, bitrate: str = "192k") -> Path
         raise ValueError("Output file must have an MP3 extension.")
     if destination.exists():
         raise FileExistsError(f"Output file already exists: {destination}")
+    if bitrate not in BITRATES:
+        raise ValueError(f"Unsupported bitrate: {bitrate}")
     check_dependencies()
     destination.parent.mkdir(parents=True, exist_ok=True)
     command = [
@@ -50,9 +71,16 @@ def convert_file(source: Path, destination: Path, bitrate: str = "192k") -> Path
         "libmp3lame",
         "-b:a",
         bitrate,
+        "-ar",
+        "44100",
         str(destination),
     ]
-    result = subprocess.run(command, capture_output=True, text=True, check=False)
-    if result.returncode != 0:
-        raise ConversionError(result.stderr.strip() or "FFmpeg conversion failed.")
+    # Encode privately, then publish without replacing an existing file.
+    with TemporaryDirectory(dir=destination.parent) as directory:
+        temporary = Path(directory) / "audio.mp3"
+        command[-1] = str(temporary)
+        result = subprocess.run(command, capture_output=True, text=True, check=False)
+        if result.returncode != 0:
+            raise ConversionError(result.stderr.strip() or "FFmpeg conversion failed.")
+        destination.hardlink_to(temporary)
     return destination
