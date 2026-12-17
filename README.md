@@ -1,7 +1,7 @@
 ![Python](https://img.shields.io/badge/Python-3.13%2B-3776AB?logo=python&logoColor=white)
-![FFmpeg](https://img.shields.io/badge/FFmpeg-Audio-007808?logo=ffmpeg&logoColor=white)
+![Engine](https://img.shields.io/badge/Engine-FFmpeg-007808?logo=ffmpeg&logoColor=white)
 ![uv](https://img.shields.io/badge/Package%20manager-uv-6E56CF)
-[![CI](https://github.com/SKR-35/Mp4-to-Mp3/actions/workflows/ci.yml/badge.svg)](https://github.com/SKR-35/Mp4-to-Mp3/actions/workflows/ci.yml)
+[![CI](https://img.shields.io/github/actions/workflow/status/SKR-35/Mp4-to-Mp3/ci.yml?branch=master&label=CI&logo=githubactions&logoColor=white)](https://github.com/SKR-35/Mp4-to-Mp3/actions/workflows/ci.yml)
 
 # MP4 to MP3
 
